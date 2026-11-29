@@ -1,0 +1,1055 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#F4FBF7">
+<meta name="apple-mobile-web-app-title" content="Payback">
+<title>Payback</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&family=Rubik:wght@500;600;700&display=swap">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+</head>
+<body>
+<noscript><p style="padding:24px;font-family:system-ui,Arial,sans-serif">האפליקציה צריכה JavaScript פעיל בדפדפן.</p></noscript>
+<style>
+/* Layout: one narrow column plus a bottom tab bar. The balance panel is the only loud element; everything else stays quiet.
+   Colors come from tokens: the default is mint + pink, and data-accent on <html> switches to mint, pink or blue (each with a dark variant). */
+:root{
+--bg:#F4FBF7;--surface:#FFFFFF;--surface-2:#E6F5EE;--line:#D3EADF;--ink:#0F2A21;--ink-2:#4A675A;--accent:#0B7059;--accent-ink:#FFFFFF;--accent-soft:#D8F2E5;--hero-bg:linear-gradient(225deg,#9FE3C8,#D6EFE0 38%,#FFD9E5 66%,#FFBCD3);--hero-ink:#0C3A2C;--hero-row:rgba(255,255,255,.55);--hero-chip:rgba(255,255,255,.72);--hero-chip-ink:#0C3A2C;--hero-btn:#0E5C47;--hero-btn-ink:#FFFFFF;--hero-line:rgba(12,58,44,.4);--bar:linear-gradient(270deg,#0B7059,#E0629A);--good:#1B7A4B;--good-soft:#DDF1E6;--warn:#A02A5A;--warn-soft:#FCE3ED;--bad:#B3302A;--bad-soft:#F9DEDB;
+--f-body:"Heebo",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+--f-display:"Rubik","Heebo",system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+:root[data-accent="mint"]{--bg:#F4FBF7;--surface:#FFFFFF;--surface-2:#E6F5EE;--line:#D3EADF;--ink:#0F2A21;--ink-2:#4A675A;--accent:#0B7059;--accent-ink:#FFFFFF;--accent-soft:#D8F2E5;--hero-bg:linear-gradient(225deg,#B4EAD5,#8EDDBE);--hero-ink:#0C3A2C;--hero-row:rgba(255,255,255,.55);--hero-chip:rgba(255,255,255,.72);--hero-chip-ink:#0C3A2C;--hero-btn:#0E5C47;--hero-btn-ink:#FFFFFF;--hero-line:rgba(12,58,44,.4);--bar:var(--accent);--good:#1B7A4B;--good-soft:#DDF1E6;--warn:#8A5600;--warn-soft:#FBEBCB;--bad:#B3302A;--bad-soft:#F9DEDB}
+:root[data-accent="pink"]{--bg:#FFF5F9;--surface:#FFFFFF;--surface-2:#FCE8F0;--line:#F4D4E1;--ink:#2C1421;--ink-2:#765165;--accent:#B0316A;--accent-ink:#FFFFFF;--accent-soft:#FBE2EC;--hero-bg:linear-gradient(225deg,#FFD3E3,#FFB5D0);--hero-ink:#4A1230;--hero-row:rgba(255,255,255,.55);--hero-chip:rgba(255,255,255,.72);--hero-chip-ink:#4A1230;--hero-btn:#8E2552;--hero-btn-ink:#FFFFFF;--hero-line:rgba(74,18,48,.4);--bar:var(--accent);--good:#1B7A4B;--good-soft:#DDF1E6;--warn:#8A5600;--warn-soft:#FBEBCB;--bad:#B3302A;--bad-soft:#F9DEDB}
+:root[data-accent="blue"]{--bg:#F3F5FA;--surface:#FFFFFF;--surface-2:#E8ECF6;--line:#D8DEEC;--ink:#131A2C;--ink-2:#566079;--accent:#2447A8;--accent-ink:#FFFFFF;--accent-soft:#E1E8FA;--hero-bg:#1D3A8C;--hero-ink:#F5F8FF;--hero-row:rgba(255,255,255,.13);--hero-chip:rgba(0,0,0,.28);--hero-chip-ink:#FFFFFF;--hero-btn:#FFFFFF;--hero-btn-ink:#1D3A8C;--hero-line:rgba(255,255,255,.5);--bar:var(--accent);--good:#1B7A4B;--good-soft:#DDF1E6;--warn:#8A5600;--warn-soft:#FBEBCB;--bad:#B3302A;--bad-soft:#F9DEDB}
+@media (prefers-color-scheme:dark){
+:root:not([data-theme="light"]){--bg:#0C1612;--surface:#13221B;--surface-2:#1B2F26;--line:#27403A;--ink:#E7F6EE;--ink-2:#9DBBAD;--accent:#6FE0B8;--accent-ink:#06261B;--accent-soft:#1C3A2F;--hero-bg:linear-gradient(225deg,#145F4F,#1F5A5E 30%,#5A3C6E 70%,#8A2D5A);--hero-ink:#F5FFF9;--hero-row:rgba(255,255,255,.13);--hero-chip:rgba(0,0,0,.28);--hero-chip-ink:#FFFFFF;--hero-btn:#FFFFFF;--hero-btn-ink:#0E4F3C;--hero-line:rgba(255,255,255,.5);--bar:linear-gradient(270deg,#6FE0B8,#FF9DC2);--good:#5CC68F;--good-soft:#173324;--warn:#FF9DC2;--warn-soft:#3B1D2B;--bad:#F2847C;--bad-soft:#40201E;color-scheme:dark}
+:root:not([data-theme="light"])[data-accent="mint"]{--bg:#0C1612;--surface:#13221B;--surface-2:#1B2F26;--line:#27403A;--ink:#E7F6EE;--ink-2:#9DBBAD;--accent:#6FE0B8;--accent-ink:#06261B;--accent-soft:#1C3A2F;--hero-bg:#14604D;--hero-ink:#F5FFF9;--hero-row:rgba(255,255,255,.13);--hero-chip:rgba(0,0,0,.28);--hero-chip-ink:#FFFFFF;--hero-btn:#FFFFFF;--hero-btn-ink:#0E4F3C;--hero-line:rgba(255,255,255,.5);--bar:var(--accent);--good:#5CC68F;--good-soft:#173324;--warn:#EAB24C;--warn-soft:#3A2D12;--bad:#F2847C;--bad-soft:#40201E}
+:root:not([data-theme="light"])[data-accent="pink"]{--bg:#190E14;--surface:#241520;--surface-2:#311C2A;--line:#472A3B;--ink:#FBEAF2;--ink-2:#C8A2B4;--accent:#FF9DC2;--accent-ink:#3A0D22;--accent-soft:#3D2030;--hero-bg:#8E2652;--hero-ink:#FFF4F9;--hero-row:rgba(255,255,255,.13);--hero-chip:rgba(0,0,0,.28);--hero-chip-ink:#FFFFFF;--hero-btn:#FFFFFF;--hero-btn-ink:#6B1B3E;--hero-line:rgba(255,255,255,.5);--bar:var(--accent);--good:#5CC68F;--good-soft:#173324;--warn:#EAB24C;--warn-soft:#3A2D12;--bad:#F2847C;--bad-soft:#40201E}
+:root:not([data-theme="light"])[data-accent="blue"]{--bg:#0E1322;--surface:#161D32;--surface-2:#1F2842;--line:#2B3656;--ink:#E9EEFB;--ink-2:#9FABCA;--accent:#9DB5F7;--accent-ink:#0E1A40;--accent-soft:#222E52;--hero-bg:#1C2B66;--hero-ink:#F2F6FF;--hero-row:rgba(255,255,255,.13);--hero-chip:rgba(0,0,0,.28);--hero-chip-ink:#FFFFFF;--hero-btn:#FFFFFF;--hero-btn-ink:#1C2B66;--hero-line:rgba(255,255,255,.5);--bar:var(--accent);--good:#5CC68F;--good-soft:#173324;--warn:#EAB24C;--warn-soft:#3A2D12;--bad:#F2847C;--bad-soft:#40201E}}
+:root[data-theme="dark"]{--bg:#0C1612;--surface:#13221B;--surface-2:#1B2F26;--line:#27403A;--ink:#E7F6EE;--ink-2:#9DBBAD;--accent:#6FE0B8;--accent-ink:#06261B;--accent-soft:#1C3A2F;--hero-bg:linear-gradient(225deg,#145F4F,#1F5A5E 30%,#5A3C6E 70%,#8A2D5A);--hero-ink:#F5FFF9;--hero-row:rgba(255,255,255,.13);--hero-chip:rgba(0,0,0,.28);--hero-chip-ink:#FFFFFF;--hero-btn:#FFFFFF;--hero-btn-ink:#0E4F3C;--hero-line:rgba(255,255,255,.5);--bar:linear-gradient(270deg,#6FE0B8,#FF9DC2);--good:#5CC68F;--good-soft:#173324;--warn:#FF9DC2;--warn-soft:#3B1D2B;--bad:#F2847C;--bad-soft:#40201E;color-scheme:dark}
+:root[data-theme="dark"][data-accent="mint"]{--bg:#0C1612;--surface:#13221B;--surface-2:#1B2F26;--line:#27403A;--ink:#E7F6EE;--ink-2:#9DBBAD;--accent:#6FE0B8;--accent-ink:#06261B;--accent-soft:#1C3A2F;--hero-bg:#14604D;--hero-ink:#F5FFF9;--hero-row:rgba(255,255,255,.13);--hero-chip:rgba(0,0,0,.28);--hero-chip-ink:#FFFFFF;--hero-btn:#FFFFFF;--hero-btn-ink:#0E4F3C;--hero-line:rgba(255,255,255,.5);--bar:var(--accent);--good:#5CC68F;--good-soft:#173324;--warn:#EAB24C;--warn-soft:#3A2D12;--bad:#F2847C;--bad-soft:#40201E}
+:root[data-theme="dark"][data-accent="pink"]{--bg:#190E14;--surface:#241520;--surface-2:#311C2A;--line:#472A3B;--ink:#FBEAF2;--ink-2:#C8A2B4;--accent:#FF9DC2;--accent-ink:#3A0D22;--accent-soft:#3D2030;--hero-bg:#8E2652;--hero-ink:#FFF4F9;--hero-row:rgba(255,255,255,.13);--hero-chip:rgba(0,0,0,.28);--hero-chip-ink:#FFFFFF;--hero-btn:#FFFFFF;--hero-btn-ink:#6B1B3E;--hero-line:rgba(255,255,255,.5);--bar:var(--accent);--good:#5CC68F;--good-soft:#173324;--warn:#EAB24C;--warn-soft:#3A2D12;--bad:#F2847C;--bad-soft:#40201E}
+:root[data-theme="dark"][data-accent="blue"]{--bg:#0E1322;--surface:#161D32;--surface-2:#1F2842;--line:#2B3656;--ink:#E9EEFB;--ink-2:#9FABCA;--accent:#9DB5F7;--accent-ink:#0E1A40;--accent-soft:#222E52;--hero-bg:#1C2B66;--hero-ink:#F2F6FF;--hero-row:rgba(255,255,255,.13);--hero-chip:rgba(0,0,0,.28);--hero-chip-ink:#FFFFFF;--hero-btn:#FFFFFF;--hero-btn-ink:#1C2B66;--hero-line:rgba(255,255,255,.5);--bar:var(--accent);--good:#5CC68F;--good-soft:#173324;--warn:#EAB24C;--warn-soft:#3A2D12;--bad:#F2847C;--bad-soft:#40201E}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--f-body);
+padding-block:16px 96px;
+padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+h1,h2,p{margin:0}
+button{font-family:inherit;touch-action:manipulation;cursor:pointer}
+.app{max-width:560px;margin-inline:auto}
+.stack{display:flex;flex-direction:column;gap:14px}
+.num{direction:ltr;unicode-bidi:isolate;display:inline-block;font-variant-numeric:tabular-nums}
+
+.top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:16px}
+.top-t{min-width:0}
+.top h1{font:700 26px/1.2 var(--f-display);text-wrap:balance}
+.top small{display:block;color:var(--ink-2);font-size:14px;margin-top:2px;overflow-wrap:anywhere}
+#sy-top{flex:none;margin-top:6px;border:0;cursor:pointer}
+#sy-err:empty,.banner .msg:empty{display:none}
+[hidden]{display:none!important}
+.chip{display:inline-block;white-space:nowrap;border-radius:999px;padding:4px 12px;font:500 13px/1.5 var(--f-body);background:var(--accent-soft);color:var(--accent)}
+.chip.good{background:var(--good-soft);color:var(--good)}
+.chip.warn{background:var(--warn-soft);color:var(--warn)}
+.chip.mute{background:var(--surface-2);color:var(--ink-2)}
+
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.panel-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:14px 16px 8px}
+.panel-h h2{font:700 17px/1.3 var(--f-body)}
+.hint{color:var(--ink-2);font-size:13px}
+.pad{padding:8px 16px 16px}
+.empty{color:var(--ink-2);padding:4px 16px 18px}
+.banner{background:var(--warn-soft);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:10px;margin-bottom:14px}
+.banner.info{background:var(--accent-soft)}
+.sep{border-top:1px solid var(--line);margin:16px 0 14px}
+
+.hero{background:var(--hero-bg);color:var(--hero-ink);border-radius:18px;padding:18px 18px 16px}
+.hero .chip{background:var(--hero-chip);color:var(--hero-chip-ink)}
+.hero-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.hero .lbl{font-size:14px;opacity:.88}
+.hero .big{font:600 48px/1.1 var(--f-display);margin:8px 0 4px;letter-spacing:-.01em}
+.hero .big.small{font-size:30px;margin:12px 0 6px}
+.hsub{font-size:14px;opacity:.9;margin:0 0 14px}
+.trs{display:grid;gap:8px;margin:0 0 14px}
+.tr{display:flex;align-items:center;gap:10px;background:var(--hero-row);border-radius:12px;padding:8px 14px;min-height:46px}
+.tr .nm{font-weight:500;min-width:0;overflow-wrap:anywhere}
+.tr svg{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.85}
+.tr .amt{margin-inline-start:auto;font:600 17px var(--f-display)}
+.hact{display:grid;gap:8px}
+.wa-out{display:grid;gap:8px;margin-top:12px}
+
+.field{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);padding:0 12px;font:inherit;font-size:16px}
+.field::placeholder{color:var(--ink-2);opacity:.75}
+input[type=number]{-moz-appearance:textfield;appearance:textfield}
+input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.big-in{min-height:56px;font:600 28px var(--f-display);font-variant-numeric:tabular-nums}
+.code-in{font:600 clamp(12px,3.6vw,15px)/1.4 ui-monospace,Menlo,Consolas,monospace;letter-spacing:0;text-align:center;padding:0 8px}
+.ta{min-height:96px;padding:10px 12px;font:13px/1.4 ui-monospace,Menlo,Consolas,monospace;resize:vertical}
+.ta:placeholder-shown{direction:rtl;font:14px/1.5 var(--f-body)}
+.ta.txt{font:15px/1.5 var(--f-body)}
+.lblrow{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px;font-weight:500}
+.btn{min-height:44px;border:0;border-radius:10px;padding:0 18px;font:500 16px var(--f-body);background:var(--accent);color:var(--accent-ink);white-space:nowrap}
+a.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.wide{width:100%;margin-top:18px}
+.btn:disabled{opacity:.45;cursor:default}
+.hbtn{background:var(--hero-btn);color:var(--hero-btn-ink)}
+.hbtn.ghost{background:transparent;color:var(--hero-ink);border:1px solid var(--hero-line)}
+.btn[data-armed]{background:var(--bad);color:#fff;border-color:var(--bad)}
+.link{min-height:44px;padding:0 6px;border:0;background:none;color:var(--ink-2);font:500 14px var(--f-body);text-decoration:underline;text-underline-offset:3px}
+.link:disabled{opacity:.4;cursor:default}
+.link[data-armed]{color:var(--bad);font-weight:700}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.msg{min-height:1.5em;margin-top:8px;font-size:14px;color:var(--ink-2)}
+:is(.field,.btn,.link,.tab,.segb,.name-in):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.hero :focus-visible{outline-color:var(--hero-ink)}
+
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.segb{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:500 15px var(--f-body)}
+.segb[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.segb.multi[aria-pressed="true"]::before{content:"✓";margin-inline-end:6px}
+.sw{display:inline-flex;align-items:center;gap:8px}
+#c-look{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#c-look .sw{width:100%;justify-content:flex-start;padding:0 14px}
+.sw i{display:block;flex:none;width:20px;height:20px;border-radius:50%;border:1px solid rgba(0,0,0,.18)}
+.seg2{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:14px 16px 0}
+.seg2 .segb{border-radius:10px;min-height:44px}
+.rng{padding:0 16px 12px}
+.grp{margin-top:18px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:18px}
+.two span{display:block;font-size:13px;color:var(--ink-2);margin-bottom:4px}
+
+.hrow,.prow2{display:flex;align-items:center;gap:10px;padding:10px 16px;border-top:1px solid var(--line)}
+.prow2{padding:2px 0}
+.prow{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"n c" "s s";align-items:center;gap:2px 10px;padding:10px 16px;border-top:1px solid var(--line)}
+.prow .pname{grid-area:n}
+.prow .chip{grid-area:c}
+.prow .psub{grid-area:s}
+.hmain{flex:1;min-width:0}
+.pname,.htitle{font-weight:500;overflow-wrap:anywhere}
+.pname{font-weight:700}
+.psub,.hmeta{font-size:13px;color:var(--ink-2);overflow-wrap:anywhere}
+.hside{display:flex;flex-direction:column;align-items:flex-end;flex:none}
+.hamt{font:600 17px var(--f-display)}
+.mh{display:flex;justify-content:space-between;gap:8px;padding:8px 16px;background:var(--surface-2);font-size:13px;color:var(--ink-2);font-weight:500;border-top:1px solid var(--line)}
+.name-in{flex:1;min-width:0;border:0;border-bottom:1px dashed var(--line);border-radius:0;background:transparent;color:var(--ink);font:700 16px var(--f-body);min-height:44px;padding:0 2px;text-overflow:ellipsis}
+
+.bk{padding:2px 16px 16px;display:flex;flex-direction:column;gap:12px}
+.bk-top{display:flex;justify-content:space-between;gap:8px;font-size:15px}
+.bk-top span:first-child{min-width:0;overflow-wrap:anywhere}
+.bk-top .pct{color:var(--ink-2);font-size:13px;margin-inline-start:6px}
+.bk-track{height:6px;border-radius:3px;background:var(--surface-2);margin-top:4px}
+.bk-fill{height:100%;border-radius:3px;background:var(--bar)}
+
+.tips{margin:0;padding:0 34px 16px 16px;display:grid;gap:8px;color:var(--ink)}
+.tips li::marker{color:var(--ink-2)}
+
+.nav{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);
+padding:6px max(8px,env(safe-area-inset-left,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-right,0px));z-index:5}
+.nav-in{max-width:560px;margin-inline:auto;display:grid;grid-template-columns:repeat(4,1fr)}
+.tab{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:52px;border:0;background:none;color:var(--ink-2);font:500 12px var(--f-body);padding:0}
+.tab .ic{width:52px;height:28px;border-radius:14px;display:grid;place-items:center}
+.tab svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tab[aria-current="page"]{color:var(--accent)}
+.tab[aria-current="page"] .ic{background:var(--accent-soft)}
+</style>
+<script>(function(){try{var t=localStorage.getItem("hs1theme");if(t==="mintpink"||t==="mint"||t==="pink"||t==="blue")document.documentElement.setAttribute("data-accent",t)}catch(e){}})();</script>
+
+<div class="app" id="app" dir="rtl" lang="he">
+  <header class="top">
+    <div class="top-t">
+      <h1>Payback</h1>
+      <small id="who">הוצאות משותפות של מי שגרים ביחד</small>
+    </div>
+    <button class="chip mute" id="sy-top" type="button" data-act="sy-now" title="לחצו לרענון" hidden></button>
+  </header>
+  <div class="banner info" id="join" hidden aria-live="polite"></div>
+
+  <section id="t-bal" aria-label="חשבון">
+    <div class="stack" id="bal-body"></div>
+  </section>
+
+  <section id="t-add" aria-label="הוספה" hidden>
+    <div class="panel">
+      <div class="seg2" role="group" aria-label="סוג הרשומה">
+        <button class="segb" type="button" data-act="mode" data-v="e" aria-pressed="true">הוצאה</button>
+        <button class="segb" type="button" data-act="mode" data-v="p" aria-pressed="false">החזר כסף</button>
+      </div>
+      <div class="pad" style="padding-top:16px">
+        <label class="lblrow" for="a-amt"><span>סכום</span><span class="hint">בשקלים</span></label>
+        <input class="field big-in" id="a-amt" type="number" inputmode="decimal" min="0" step="any" placeholder="0">
+        <div class="grp" id="g-cat"><div class="lblrow"><span>על מה</span></div><div class="seg" id="c-cat"></div></div>
+        <div class="grp"><div class="lblrow"><span id="l-by">מי שילם</span></div><div class="seg" id="c-by"></div></div>
+        <div class="grp" id="g-sh"><div class="lblrow"><span>מי משתתף בהוצאה</span><span class="hint" id="sh-hint"></span></div><div class="seg" id="c-sh"></div></div>
+        <div class="grp" id="g-to" hidden><div class="lblrow"><span>למי</span></div><div class="seg" id="c-to"></div></div>
+        <div class="two">
+          <label><span>תאריך</span><input class="field" id="a-date" type="date"></label>
+          <label><span>הערה, לא חובה</span><input class="field" id="a-note" maxlength="60" placeholder="למשל: קניות לשבוע"></label>
+        </div>
+        <button class="btn wide" id="a-btn" type="button" data-act="add">הוספת הוצאה</button>
+        <div class="msg" id="a-msg" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="t-hist" aria-label="היסטוריה" hidden>
+    <div class="panel">
+      <div class="panel-h"><h2>היסטוריה</h2><span class="hint" id="h-count"></span></div>
+      <div id="h-list"></div>
+    </div>
+  </section>
+
+  <section id="t-set" aria-label="הגדרות" hidden>
+    <div class="stack">
+      <div class="panel">
+        <div class="panel-h"><h2>מי גר בדירה</h2><span class="hint">עד 6 שותפים</span></div>
+        <div class="pad">
+          <div id="plist"></div>
+          <p class="hint lock-hint" hidden>בזמן סנכרון אי אפשר להסיר שותפים. אפשר לשנות שמות ולהוסיף שותפים.</p>
+          <div class="actions"><button class="btn ghost" id="add-p" type="button" data-act="add-p">הוספת שותף</button></div>
+          <div class="msg" id="pmsg" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <div class="panel" id="p-sync" hidden>
+        <div class="panel-h"><h2>סנכרון בין מכשירים</h2></div>
+        <div class="pad" id="sy-body"></div>
+      </div>
+
+      <div class="panel" id="p-look">
+        <div class="panel-h"><h2>מראה</h2><span class="hint">נשמר במכשיר הזה</span></div>
+        <div class="pad"><div class="seg" id="c-look" role="group" aria-label="ערכת צבעים"></div></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-h"><h2>גיבוי ושחזור</h2></div>
+        <div class="pad">
+          <p class="hint" style="margin-bottom:8px">הנתונים נשמרים במכשיר ובדפדפן הזה. אם מנקים את נתוני הדפדפן, הם נמחקים. כדאי ליצור גיבוי מדי פעם ולשמור אותו בהודעה לעצמכם. אפשר גם להעביר גיבוי למכשיר אחר ולשחזר אותו שם.</p>
+          <textarea class="field ta" id="bk" dir="ltr" rows="4" placeholder="כאן יופיע הגיבוי. כדי לשחזר, הדביקו כאן גיבוי ולחצו על שחזור."></textarea>
+          <div class="actions">
+            <button class="btn" type="button" data-act="copy">העתקת גיבוי</button>
+            <button class="btn ghost" type="button" data-act="restore">שחזור מהטקסט</button>
+          </div>
+          <p class="hint lock-hint" style="margin-top:8px" hidden>בזמן סנכרון אי אפשר לשחזר גיבוי. נתקו את הסנכרון קודם.</p>
+          <div class="msg" id="msg" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-h"><h2>התחלה מחדש</h2></div>
+        <div class="pad">
+          <div class="actions" style="margin-top:0">
+            <button class="btn ghost" type="button" data-act="fresh">התחלה מאפס</button>
+            <button class="btn ghost" type="button" data-act="sample">טעינת נתוני דוגמה</button>
+          </div>
+          <p class="hint lock-hint" style="margin-top:8px" hidden>בזמן סנכרון אי אפשר לאפס את הנתונים. נתקו את הסנכרון קודם.</p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-h"><h2>איך משתמשים</h2></div>
+        <ol class="tips">
+          <li>בלשונית הוספה רשמו כל הוצאה משותפת: סכום, על מה, מי שילם ומי משתתף.</li>
+          <li>הוצאה שמגיעה רק לאחד מכם? בשדה מי משתתף סמנו רק אותו.</li>
+          <li>בלשונית חשבון רואים מי מעביר למי כדי לסגור את החשבון.</li>
+          <li>אחרי שהעברתם כסף בפועל, לחצו על סגרנו חשבון, או רשמו החזר כסף בלשונית הוספה.</li>
+          <li>אפשר לשלוח עדכון בוואטסאפ מלשונית חשבון.</li>
+          <li id="tip-sync">כל מכשיר שומר חשבון משלו. הכי פשוט שאחד מכם רושם את כל ההוצאות, והשאר מקבלים עדכון.</li>
+          <li>להוספה למסך הבית: בתפריט הדפדפן בטלפון בחרו הוספה למסך הבית.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+</div>
+
+<nav class="nav" aria-label="ניווט ראשי">
+  <div class="nav-in">
+    <button class="tab" type="button" data-act="tab" data-v="bal"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M6 20h12M4 8h16M4 8l-2 6a3 3 0 0 0 6 0L6 8M18 8l-2 6a3 3 0 0 0 6 0l-2-6"/></svg></span>חשבון</button>
+    <button class="tab" type="button" data-act="tab" data-v="add"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg></span>הוספה</button>
+    <button class="tab" type="button" data-act="tab" data-v="hist"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg></span>היסטוריה</button>
+    <button class="tab" type="button" data-act="tab" data-v="set"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9M15 5v4M9 15v4"/></svg></span>הגדרות</button>
+  </div>
+</nav>
+
+<script>
+window.HS_CONFIG=window.HS_CONFIG||{preview:true};
+(function(){
+"use strict";
+var KEY="hs1",SYKEY="hs1sy",TABKEY="hs1tab",TABS=["bal","add","hist","set"],MAXP=6,MAXAG=1000000000;
+var CFG=window.HS_CONFIG||{};
+var SYNC_URL=String(CFG.syncUrl||"").replace(/\/+$/,"");
+if(!/^https?:\/\/[^\s\/]+$/.test(SYNC_URL))SYNC_URL="";
+var POLL_MS=Math.max(150,+CFG.pollMs||3000);
+var CAN_SYNC=!!(SYNC_URL&&window.fetch&&window.TextEncoder&&window.atob&&window.crypto&&crypto.subtle&&crypto.getRandomValues);
+var root=document.documentElement;root.setAttribute("dir","rtl");root.setAttribute("lang","he");
+function $(s,c){return(c||document).querySelector(s)}
+function $$(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))}
+function dict(){return Object.create(null)}
+var seq=0;
+function uid(){seq++;return"x"+Date.now().toString(36)+seq.toString(36)+Math.random().toString(36).slice(2,5)}
+function cleanId(x){var s=String(x==null?"":x).replace(/[^a-zA-Z0-9_-]/g,"").slice(0,24);return s||uid()}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function pad(n){return(n<10?"0":"")+n}
+function ymd(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())}
+function today(){return ymd(new Date())}
+function validDate(s){
+  if(typeof s!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(s))return false;
+  var p=s.split("-"),y=+p[0],m=+p[1],d=+p[2],t=new Date(y,m-1,d);
+  return y>=2000&&y<=2100&&t.getFullYear()===y&&t.getMonth()===m-1&&t.getDate()===d;
+}
+function dshow(s){var p=s.split("-");return(+p[2])+"."+(+p[1])+"."+p[0].slice(2)}
+function mlabel(k){var p=k.split("-");return new Date(+p[0],+p[1]-1,1).toLocaleDateString("he-IL",{month:"long",year:"numeric"})}
+function msg(el,t){if(el)el.textContent=t}
+
+/* money is stored in agorot (integers) so splits never drift */
+function toAg(v){
+  var s=String(v==null?"":v).trim().replace(",",".");
+  if(!/^\d*\.?\d*$/.test(s)||s===""||s===".")return 0;
+  var p=s.split("."),w=p[0]||"0",f=p[1]||"";
+  if(w.length>8)return 0;
+  var ag=parseInt(w,10)*100+parseInt((f+"00").slice(0,2),10);
+  if(f.length>2&&f.charAt(2)>="5")ag++;
+  return ag>0&&ag<=MAXAG?ag:0;
+}
+function money(ag){var neg=ag<0;ag=Math.abs(ag);var w=Math.floor(ag/100),f=ag%100,s=w.toLocaleString("he-IL");if(f)s+="."+pad(f);return(neg?"-":"")+"₪"+s}
+function M(ag){return'<span class="num">'+money(ag)+'</span>'}
+
+var CATS=[["market","סופר"],["rent","שכר דירה"],["electric","חשמל"],["water","מים"],["arnona","ארנונה"],["gas","גז"],["internet","אינטרנט"],["vaad","ועד בית"],["home","ציוד וניקיון"],["food","אוכל בחוץ"],["other","אחר"]];
+var CATN=dict();CATS.forEach(function(c){CATN[c[0]]=c[1]});
+
+function split(amt,ids,order){
+  var o=order.filter(function(id){return ids.indexOf(id)>=0}),n=o.length,b=Math.floor(amt/n),r=amt-b*n,out=dict();
+  o.forEach(function(id,i){out[id]=b+(i<r?1:0)});
+  return out;
+}
+
+function blank(){return{v:1,sample:false,people:[{id:uid(),name:"",o:0},{id:uid(),name:"",o:1}],items:[]}}
+function sample(){
+  var a=uid(),b=uid(),c=uid(),all=[a,b,c],now=new Date(),items=[],n=0;
+  function dt(off,day){
+    var d=new Date(now.getFullYear(),now.getMonth()+off,1),last=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();
+    d.setDate(Math.min(day,off===0?Math.min(last,now.getDate()):last));return ymd(d);
+  }
+  function E(off,day,cat,amt,by,ids,note){items.push({id:uid(),t:"e",c:cat,amt:amt,by:by,sh:split(amt,ids,all),d:dt(off,day),n:note||"",k:n++})}
+  function P(off,day,amt,by,to,note){items.push({id:uid(),t:"p",amt:amt,by:by,to:to,d:dt(off,day),n:note||"",k:n++})}
+  E(-1,1,"rent",630000,a,all);
+  E(-1,9,"electric",33000,b,all);
+  E(-1,13,"water",18000,c,all);
+  E(-1,18,"market",45000,a,all,"קניות לשבוע");
+  E(-1,24,"arnona",72000,b,all);
+  P(-1,28,161000,b,a,"סגירת חשבון");
+  P(-1,28,248000,c,a,"סגירת חשבון");
+  E(0,1,"rent",630000,a,all);
+  E(0,4,"market",38400,c,all);
+  E(0,7,"gas",12000,b,all);
+  E(0,9,"home",8790,c,all,"חומרי ניקוי");
+  E(0,11,"food",21000,b,[b,c],"פיצה בליל סרט");
+  E(0,13,"market",29600,a,all);
+  P(0,10,50000,c,a,"החזר חלקי");
+  return{v:1,sample:true,people:[{id:a,name:"נועה",o:0},{id:b,name:"דור",o:1},{id:c,name:"יעל",o:2}],items:items};
+}
+function norm(o){
+  if(!o||typeof o!=="object"||!Array.isArray(o.people)||!Array.isArray(o.items))return null;
+  var s={v:1,sample:!!o.sample,people:[],items:[]},ids=dict(),order=[],seen=dict();
+  o.people.forEach(function(p,i){
+    if(!p||typeof p!=="object"||s.people.length>=MAXP)return;
+    var id=cleanId(p.id);while(ids[id])id=uid();
+    ids[id]=1;var po=Number(p.o);
+    s.people.push({id:id,name:String(p.name==null?"":p.name).slice(0,20),o:isFinite(po)?po:i});
+  });
+  if(s.people.length<2)return null;
+  s.people.sort(function(a,b){return a.o-b.o||(a.id<b.id?-1:a.id>b.id?1:0)});
+  order=s.people.map(function(p){return p.id});
+  o.items.forEach(function(it){
+    if(!it||typeof it!=="object")return;
+    var amt=Math.round(Number(it.amt));
+    if(!(amt>0&&amt<=MAXAG)||typeof it.by!=="string"||!ids[it.by])return;
+    var id=cleanId(it.id);while(seen[id])id=uid();
+    var d=validDate(it.d)?it.d:today(),n=String(it.n==null?"":it.n).slice(0,60),k=Number(it.k),r;
+    k=(isFinite(k)&&k>=0)?Math.floor(k):0;
+    if(it.t==="p"){
+      if(typeof it.to!=="string"||!ids[it.to]||it.to===it.by)return;
+      r={id:id,t:"p",amt:amt,by:it.by,to:it.to,d:d,n:n,k:k};
+    }else if(it.t==="e"){
+      var keys=[],sh=dict(),sum=0;
+      if(it.sh&&typeof it.sh==="object")Object.keys(it.sh).forEach(function(q){
+        if(!ids[q])return;var v=Math.round(Number(it.sh[q]));
+        if(v>0&&v<=MAXAG){sh[q]=v;sum+=v;keys.push(q)}
+      });
+      if(!keys.length)return;
+      if(sum!==amt)sh=split(amt,keys,order);
+      r={id:id,t:"e",c:(typeof it.c==="string"&&CATN[it.c])?it.c:"other",amt:amt,by:it.by,sh:sh,d:d,n:n,k:k};
+    }else return;
+    seen[id]=1;s.items.push(r);
+  });
+  return s;
+}
+var STORE=true;try{localStorage.setItem("hs1ok","1");localStorage.removeItem("hs1ok")}catch(e){STORE=false}
+function load(){
+  try{var r=localStorage.getItem(KEY);if(r){var n=norm(JSON.parse(r));if(n)return n}}catch(e){}
+  return sample();
+}
+var S=load(),UI={tab:"bal",range:"this",mode:"e",cat:"market",by:"",sh:dict(),to:"",invite:"",inv:"",invMsg:"",auto:false};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+
+function pidx(id){for(var i=0;i<S.people.length;i++)if(S.people[i].id===id)return i;return-1}
+function pn(id){var i=pidx(id);if(i<0)return"?";return String(S.people[i].name||"").trim()||"שותף/ה "+(i+1)}
+function joinHe(a){if(a.length<2)return a.join("");var l=a[a.length-1];return a.slice(0,-1).join(", ")+(/^[֐-׿]/.test(l)?" ו":" ו-")+l}
+function resetForm(){
+  UI.by=S.people[0].id;UI.to=S.people[1].id;UI.sh=dict();S.people.forEach(function(p){UI.sh[p.id]=true});
+}
+function fixForm(){
+  var ok=dict(),i,sh=dict();S.people.forEach(function(p){ok[p.id]=true});
+  if(!ok[UI.by])UI.by=S.people[0].id;
+  S.people.forEach(function(p){sh[p.id]=(p.id in UI.sh)?UI.sh[p.id]:true});UI.sh=sh;
+  if(!ok[UI.to]||UI.to===UI.by){for(i=0;i<S.people.length;i++)if(S.people[i].id!==UI.by){UI.to=S.people[i].id;break}}
+}
+resetForm();
+
+function balances(){
+  var n=dict();S.people.forEach(function(p){n[p.id]=0});
+  S.items.forEach(function(it){
+    n[it.by]+=it.amt;
+    if(it.t==="e"){for(var k in it.sh)n[k]-=it.sh[k]}else n[it.to]-=it.amt;
+  });
+  return n;
+}
+function transfers(net){
+  var cr=[],de=[];
+  S.people.forEach(function(p,i){var v=net[p.id];if(v>0)cr.push({id:p.id,v:v,i:i});else if(v<0)de.push({id:p.id,v:-v,i:i})});
+  function cmp(a,b){return b.v-a.v||a.i-b.i}
+  cr.sort(cmp);de.sort(cmp);
+  var out=[],i=0,j=0;
+  while(i<de.length&&j<cr.length){
+    var t=Math.min(de[i].v,cr[j].v);
+    out.push({from:de[i].id,to:cr[j].id,amt:t});
+    de[i].v-=t;cr[j].v-=t;
+    if(de[i].v===0)i++;
+    if(cr[j].v===0)j++;
+  }
+  return out;
+}
+function personStats(){
+  var st=dict();S.people.forEach(function(p){st[p.id]={paid:0,share:0}});
+  S.items.forEach(function(it){if(it.t!=="e")return;st[it.by].paid+=it.amt;for(var k in it.sh)st[k].share+=it.sh[k]});
+  return st;
+}
+function personUsed(id){return S.items.some(function(it){return it.by===id||it.to===id||(it.sh&&(id in it.sh))})}
+
+function itemTitle(it){return it.t==="p"?"העברה מ-"+pn(it.by)+" ל-"+pn(it.to):CATN[it.c]+(it.n?" · "+it.n:"")}
+function shDesc(it){
+  var ids=S.people.map(function(p){return p.id}).filter(function(id){return id in it.sh});
+  if(ids.length===S.people.length)return ids.length===2?"חצי חצי":"בין כולם";
+  if(ids.length===1)return"עבור "+pn(ids[0]);
+  return"בין "+ids.map(pn).join(", ");
+}
+function sorted(){
+  return S.items.map(function(it,i){return{it:it,i:i}}).sort(function(a,b){return a.it.d<b.it.d?1:a.it.d>b.it.d?-1:b.i-a.i}).map(function(x){return x.it});
+}
+function waText(){
+  var net=balances(),tr=transfers(net),t="🏠 חשבון הבית\n";
+  if(!S.items.length)t+="עוד אין הוצאות.";
+  else if(!tr.length)t+="הכול מאוזן, אף אחד לא חייב כלום.";
+  else{t+="להעברה:\n";tr.forEach(function(x){t+="• מ-"+pn(x.from)+" ל-"+pn(x.to)+": "+money(x.amt)+"\n"})}
+  var last=sorted().slice(0,6);
+  if(last.length){
+    t+="\nאחרונות:\n";
+    last.forEach(function(it){t+="• "+itemTitle(it)+" "+money(it.amt)+(it.t==="e"?" ("+pn(it.by)+")":"")+"\n"});
+  }
+  return t.replace(/\s+$/,"");
+}
+
+/* ---------- sync (optional, needs a server address in HS_CONFIG.syncUrl) ---------- */
+var SY={secret:"",room:"",key:null,seen:0,ops:[],bump:false,status:"off",timer:0,chain:Promise.resolve(),q:0,gen:0,err:"",pending:""};
+var B32="0123456789ABCDEFGHJKMNPQRSTVWXYZ";
+function newSecret(){
+  var b=new Uint8Array(15),bits="",s="",i;crypto.getRandomValues(b);
+  for(i=0;i<b.length;i++)bits+=("00000000"+b[i].toString(2)).slice(-8);
+  for(i=0;i<120;i+=5)s+=B32.charAt(parseInt(bits.substr(i,5),2));
+  return s;
+}
+function fmtSecret(s){return s.match(/.{1,4}/g).join("-")}
+function cleanSecret(x){var s=String(x||"").toUpperCase().replace(/[\s-]/g,"").replace(/O/g,"0").replace(/[IL]/g,"1");return/^[0-9A-HJKMNP-TV-Z]{24}$/.test(s)?s:""}
+function b64(u8){var s="";for(var i=0;i<u8.length;i+=8192)s+=String.fromCharCode.apply(null,u8.subarray(i,i+8192));return btoa(s)}
+function b64u(u8){return b64(u8).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+function unb64u(s){s=String(s).replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";var r=atob(s),u=new Uint8Array(r.length);for(var i=0;i<r.length;i++)u[i]=r.charCodeAt(i);return u}
+async function derive(secret){
+  var te=new TextEncoder();
+  var h1=new Uint8Array(await crypto.subtle.digest("SHA-256",te.encode("hs1-room|"+secret)));
+  var h2=await crypto.subtle.digest("SHA-256",te.encode("hs1-key|"+secret));
+  return{room:b64u(h1).slice(0,32),key:await crypto.subtle.importKey("raw",h2,{name:"AES-GCM"},false,["encrypt","decrypt"])};
+}
+async function enc(o,key){
+  var iv=crypto.getRandomValues(new Uint8Array(12));
+  var ct=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv:iv},key,new TextEncoder().encode(JSON.stringify(o))));
+  var out=new Uint8Array(12+ct.length);out.set(iv);out.set(ct,12);return b64u(out);
+}
+async function dec(s,key){
+  var u=unb64u(s),pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:u.subarray(0,12)},key,u.subarray(12));
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+/* viaPost: if the browser cannot send PATCH/DELETE to the server directly (cross-origin preflight refused), the REST API accepts the same call as a POST with x-http-method-override, which needs no preflight */
+var viaPost=false;
+function ovr(url,m){return url+(url.indexOf("?")<0?"?":"&")+"x-http-method-override="+m}
+async function rtdb(method,path,body){
+  var o={method:method,cache:"no-store"},url=SYNC_URL+path,res;
+  if(body!==undefined)o.body=JSON.stringify(body);
+  if(method==="GET"){res=await fetch(url,o)}
+  else if(viaPost){o.method="POST";res=await fetch(ovr(url,method),o)}
+  else{
+    try{res=await fetch(url,o)}
+    catch(err){
+      o.method="POST";res=await fetch(ovr(url,method),o);
+      viaPost=true;
+    }
+  }
+  if(!res.ok){var e=new Error("http "+res.status);e.status=res.status;throw e}
+  var t=await res.text();
+  if(!t)return null;
+  return JSON.parse(t);
+}
+function personRec(p){return{name:p.name,o:p.o}}
+function itemRec(it){
+  var r={t:it.t,amt:it.amt,by:it.by,d:it.d,n:it.n,k:it.k};
+  if(it.t==="e"){r.c=it.c;r.sh={};for(var q in it.sh)r.sh[q]=it.sh[q]}else r.to=it.to;
+  return r;
+}
+function validOp(o){return!!o&&typeof o.p==="string"&&/^(items|people)\/[A-Za-z0-9_-]{1,40}$/.test(o.p)&&(o.v===null||(typeof o.v==="object"&&!Array.isArray(o.v)))}
+function persistSY(){try{localStorage.setItem(SYKEY,JSON.stringify({secret:SY.secret,seen:SY.seen,ops:SY.ops,bump:SY.bump}))}catch(e){}}
+function loadSY(){
+  try{
+    var r=JSON.parse(localStorage.getItem(SYKEY)||"null"),c=r&&cleanSecret(r.secret);
+    if(c){SY.secret=c;SY.seen=+r.seen||0;SY.ops=Array.isArray(r.ops)?r.ops.filter(validOp):[];SY.bump=!!r.bump}
+  }catch(e){}
+}
+function newTs(){return Date.now()*1000+Math.floor(Math.random()*1000)}
+var kickT=0;
+function kick(){
+  if(!SY.secret||!SY.key||SY.q>=2)return;
+  SY.q++;
+  SY.chain=SY.chain.then(cycle).then(function(){SY.q--},function(){SY.q--});
+}
+function qop(p,v,slow){
+  if(!SY.secret)return;
+  SY.ops=SY.ops.filter(function(o){return o.p!==p});SY.ops.push({p:p,v:v});SY.bump=true;persistSY();renderSyncUI();
+  if(slow){clearTimeout(kickT);kickT=setTimeout(kick,700)}else kick();
+}
+function seedAll(){
+  SY.ops=[];
+  S.people.forEach(function(p){SY.ops.push({p:"people/"+p.id,v:personRec(p)})});
+  S.items.forEach(function(it){SY.ops.push({p:"items/"+it.id,v:itemRec(it)})});
+  SY.bump=true;
+}
+/* c = {room,key,gen} is captured when a cycle starts, so a cycle that is still running when the person joins another room or disconnects can never write into the wrong room */
+async function flush(c){
+  var base="/rooms/"+c.room,ops=SY.ops.slice(),sets=[],i;
+  for(i=0;i<ops.length;i++){
+    if(ops[i].v===null){
+      await rtdb("DELETE",base+"/"+ops[i].p+".json");
+      if(c.gen!==SY.gen)return false;
+      SY.ops=SY.ops.filter(function(x){return x!==ops[i]});
+    }else sets.push(ops[i]);
+  }
+  var body={ts:newTs()};
+  for(i=0;i<sets.length;i++)body[sets[i].p]=await enc(sets[i].v,c.key);
+  await rtdb("PATCH",base+".json?print=silent",body);
+  if(c.gen!==SY.gen)return false;
+  SY.ops=SY.ops.filter(function(x){return sets.indexOf(x)<0});
+  SY.bump=false;persistSY();
+  return true;
+}
+async function decryptRoom(r,key){
+  var pm=dict(),im=dict();
+  var pk=Object.keys(r.people&&typeof r.people==="object"?r.people:{}),ik=Object.keys(r.items&&typeof r.items==="object"?r.items:{});
+  await Promise.all(pk.map(async function(k){try{var o=await dec(r.people[k],key);if(o&&typeof o==="object")pm[k]=o}catch(e){}}));
+  await Promise.all(ik.map(async function(k){try{var o=await dec(r.items[k],key);if(o&&typeof o==="object")im[k]=o}catch(e){}}));
+  return{pm:pm,im:im};
+}
+/* synchronous on purpose: pending local changes are applied in the same tick the new state replaces S, so nothing the person just did can be lost */
+function compose(dm,ops){
+  var pm=dm.pm,im=dm.im;
+  ops.forEach(function(op){var m=op.p.indexOf("people/")===0?pm:im,id=op.p.split("/")[1];if(op.v===null)delete m[id];else m[id]=op.v});
+  function byId(a,b){return a.id<b.id?-1:a.id>b.id?1:0}
+  var people=Object.keys(pm).map(function(id){return{id:id,name:pm[id].name,o:pm[id].o}}).sort(function(a,b){return(+a.o||0)-(+b.o||0)||byId(a,b)});
+  var items=Object.keys(im).map(function(id){var x=dict(),f;for(f in im[id])x[f]=im[id][f];x.id=id;return x}).sort(function(a,b){return(+a.k||0)-(+b.k||0)||byId(a,b)});
+  return norm({v:1,sample:false,people:people,items:items});
+}
+async function pull(c){
+  var r=await rtdb("GET","/rooms/"+c.room+".json");
+  if(c.gen!==SY.gen)return"stale";
+  if(r===null||typeof r!=="object")return"missing";
+  var dm=await decryptRoom(r,c.key);
+  if(c.gen!==SY.gen)return"stale";
+  var n=compose(dm,SY.ops);
+  if(!n)return"bad";
+  S=n;SY.seen=(typeof r.ts==="number")?r.ts:0;save();persistSY();afterRemote();
+  return"ok";
+}
+async function cycle(){
+  if(!SY.secret||!SY.key)return;
+  var c={room:SY.room,key:SY.key,gen:SY.gen};
+  try{
+    if(SY.ops.length||SY.bump){if(!(await flush(c)))return}
+    var ts=await rtdb("GET","/rooms/"+c.room+"/ts.json");
+    if(c.gen!==SY.gen)return;
+    if(ts===null){
+      seedAll();
+      if(!(await flush(c)))return;
+      ts=await rtdb("GET","/rooms/"+c.room+"/ts.json");
+      if(c.gen!==SY.gen)return;
+    }
+    if(ts!==SY.seen){
+      var res=await pull(c);
+      if(res==="stale"||res==="missing")return;
+      if(res==="bad"){SY.err="הנתונים בשרת לא נקראים";setStatus("bad");return}
+    }
+    SY.err="";
+    setStatus("ok");
+  }catch(e){if(c.gen===SY.gen){SY.err=errText(e);setStatus(e&&e.status?"denied":"offline")}}
+}
+function errText(e){
+  if(e&&e.status)return"קוד שגיאה "+e.status;
+  if(e&&e.name==="SyntaxError")return"תשובה לא צפויה מהשרת";
+  return"אין תקשורת עם השרת";
+}
+function setStatus(s){SY.status=s;renderSyncUI()}
+function startTimer(){stopTimer();if(!SY.secret||document.hidden)return;SY.timer=setInterval(kick,POLL_MS)}
+function stopTimer(){if(SY.timer){clearInterval(SY.timer);SY.timer=0}}
+function afterRemote(){
+  fixForm();renderHeader();
+  if(UI.tab==="bal")renderBal();
+  else if(UI.tab==="hist")renderHist();
+  else if(UI.tab==="add")renderAdd();
+  else if(UI.tab==="set"){var ae=document.activeElement;if(!(ae&&/^(INPUT|TEXTAREA)$/.test(ae.tagName)&&$("#t-set").contains(ae)))renderSet()}
+}
+function renderSyncUI(){
+  var top=$("#sy-top"),er=$("#sy-err");
+  if(!SY.secret){top.hidden=true;return}
+  var m={ok:["good","מסונכרן"],conn:["mute","מתחבר…"],offline:["warn","אין חיבור"],denied:["warn","שגיאת שרת"],bad:["warn","נתונים לא תקינים"]}[SY.status]||["mute","מתחבר…"];
+  top.hidden=false;top.className="chip "+m[0];
+  top.textContent=m[1]+((SY.status==="offline"&&SY.ops.length)?" · "+SY.ops.length+" ממתינים":"");
+  if(er)er.textContent=(SY.status==="ok"||SY.status==="conn")?"":(SY.err||"");
+}
+function isIOS(){var u=navigator.userAgent||"";return/iPad|iPhone|iPod/.test(u)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1)}
+function inviteText(sec){
+  var url=location.href.split("#")[0]+"#j="+sec;
+  return"הצטרפו לחשבון הבית שלנו ב-Payback 🏠\nלחצו על הקישור ותיכנסו ישר, בלי להקליד כלום:\n"+url+"\n\nאם הקישור נפתח בתוך וואטסאפ, בחרו לפתוח אותו בדפדפן.\nקוד להצטרפות ידנית, אם צריך: "+fmtSecret(sec);
+}
+function inviteHref(sec){return"https://wa.me/?text="+encodeURIComponent(inviteText(sec))}
+/* the secret of a new household is made when the invite button is drawn, so the WhatsApp link is already complete at the moment of the tap (a window opened after an async step would be blocked). The household only starts to exist when the button is really tapped; the outbox is saved before any network call, so closing the page right after the tap loses nothing */
+function startSync(sec){
+  if(SY.secret)return;
+  var g=++SY.gen;
+  SY.secret=sec;SY.room="";SY.key=null;SY.seen=0;SY.status="conn";SY.err="";SY.pending="";
+  seedAll();persistSY();
+  derive(sec).then(function(d){
+    if(g!==SY.gen||SY.secret!==sec)return;
+    SY.room=d.room;SY.key=d.key;startTimer();kick();
+  },function(){if(g===SY.gen)leaveSync()});
+  setTimeout(function(){renderSet();renderSyncUI()},0);
+}
+/* joinRaw never touches the screen: it returns {ok:true} or {why}. guard() runs right before the local data is replaced, with no await in between, so a change made while the request was in flight is never overwritten */
+async function joinRaw(code,guard){
+  try{
+    var d=await derive(code);
+    var r=await rtdb("GET","/rooms/"+d.room+".json");
+    if(r===null||typeof r!=="object")return{why:"missing"};
+    var n=compose(await decryptRoom(r,d.key),[]);
+    if(!n)return{why:"bad"};
+    if(guard&&!guard())return{why:"changed"};
+    stopTimer();SY.gen++;
+    S=n;SY.secret=code;SY.room=d.room;SY.key=d.key;SY.seen=(typeof r.ts==="number")?r.ts:0;SY.ops=[];SY.bump=false;SY.status="ok";SY.err="";SY.pending="";
+    resetForm();save();persistSY();renderHeader();renderSyncUI();startTimer();kick();
+    return{ok:true};
+  }catch(e){return e&&e.status?{why:"denied",status:e.status}:{why:"net"}}
+}
+function joinText(r){
+  if(r.why==="denied")return"השרת דחה את הבקשה ("+r.status+").";
+  if(r.why==="missing")return"הקוד לא נמצא. בדקו שהעתקתם אותו במלואו.";
+  if(r.why==="bad")return"הנתונים בחשבון הזה לא תקינים.";
+  if(r.why==="changed")return"המכשיר השתנה בזמן ההתחברות. נסו שוב.";
+  return"אין חיבור לשרת. נסו שוב כשיש אינטרנט.";
+}
+/* opening an invite link: join by itself when this device has nothing worth keeping, otherwise ask once. tok cancels everything that is still in flight (cancel button, a newer link, a manual retry) */
+var JOIN={tok:0,t:0,tries:0},JOIN_MAX=20;
+function stopJoin(){JOIN.tok++;clearTimeout(JOIN.t);JOIN.t=0}
+function runInvite(code,auto){
+  var tok=JOIN.tok;
+  UI.invite=code;UI.auto=auto;UI.inv="joining";renderInvite();
+  joinRaw(code,function(){return tok===JOIN.tok&&(!auto||(!hasRealData()&&!SY.secret))}).then(function(r){
+    if(tok!==JOIN.tok)return;
+    if(r.ok||SY.secret===code){
+      UI.invite="";UI.inv="done";renderInvite();show("bal");
+      if(!isIOS())setTimeout(function(){if(UI.inv==="done"){UI.inv="";renderInvite()}},10000);
+      return;
+    }
+    if(r.why==="changed"){UI.inv="ask";renderInvite();return}
+    JOIN.tries++;
+    var again=(r.why==="missing"||r.why==="net")&&JOIN.tries<JOIN_MAX;
+    UI.inv="wait";
+    UI.invMsg=again?(r.why==="net"?"אין חיבור לאינטרנט. ממשיכים לנסות…":"החשבון עדיין לא מוכן אצל מי שהזמין. ממשיכים לנסות…")
+      :(r.why==="missing"?"לא מצאנו את החשבון. בדקו שהקישור שלם, או בקשו הזמנה חדשה.":r.why==="denied"?"השרת דחה את הבקשה ("+r.status+").":r.why==="bad"?"הנתונים בחשבון הזה לא תקינים.":"אין חיבור לאינטרנט. נסו שוב כשיש חיבור.");
+    renderInvite();
+    if(again)JOIN.t=setTimeout(function(){JOIN.t=0;runInvite(code,auto)},POLL_MS);
+  });
+}
+function retryJoin(){if(!UI.invite)return;stopJoin();JOIN.tries=0;runInvite(UI.invite,UI.auto)}
+function leaveSync(){
+  stopTimer();SY.gen++;SY.secret="";SY.room="";SY.key=null;SY.ops=[];SY.bump=false;SY.seen=0;SY.status="off";SY.pending="";
+  try{localStorage.removeItem(SYKEY)}catch(e){}
+  renderSyncUI();renderSet();
+}
+function renderSync(){
+  var p=$("#p-sync"),b=$("#sy-body"),h="";
+  if(!CAN_SYNC){
+    p.hidden=!CFG.preview;
+    if(CFG.preview)b.innerHTML='<p class="hint">כאן מזמינים שותפים בלחיצה אחת בוואטסאפ, ומי שפותח את הקישור נכנס ישר לחשבון, בלי להקליד קוד. הסנכרון פועל בגרסה המאוחסנת, אחרי חיבור לשרת, ולא בתצוגת הניסיון הזו.</p>';
+    return;
+  }
+  p.hidden=false;
+  if(!SY.secret){
+    if(S.sample){
+      h='<p class="hint">קודם צריך להתחיל חשבון משלכם, כי סנכרון של נתוני דוגמה לא מועיל לאף אחד.</p>'+
+        '<div class="actions"><button class="btn ghost" type="button" data-act="fresh">התחלה מאפס</button></div>';
+    }else{
+      if(!SY.pending)SY.pending=newSecret();
+      h='<p class="hint" style="margin-bottom:12px">שולחים הזמנה בוואטסאפ, והשותפים נכנסים לחשבון ישר מהקישור, בלי להקליד קוד. מאותו רגע, כל מה שנרשם אצל אחד מופיע אצל כולם תוך כמה שניות. הנתונים מוצפנים במכשיר לפני שהם נשלחים.</p>'+
+        '<a class="btn wide" style="margin-top:0" id="sy-invite" data-act="sy-invite" href="'+inviteHref(SY.pending)+'" target="_blank" rel="noopener">הזמנת שותפים בוואטסאפ</a>';
+    }
+    h+='<div class="sep"></div><label class="lblrow" for="sy-code"><span>קיבלתם קוד במקום קישור?</span></label>'+
+      '<input class="field code-in" id="sy-code" dir="ltr" placeholder="XXXX-XXXX-XXXX-XXXX-XXXX-XXXX" autocapitalize="characters" autocomplete="off" spellcheck="false" maxlength="40">'+
+      '<button class="btn ghost wide" style="margin-top:10px" type="button" data-act="sy-join">הצטרפות עם קוד</button>';
+  }else{
+    h='<p class="hint" style="margin-bottom:12px">הסנכרון פעיל. כל מה שנרשם במכשיר אחד מופיע בשאר המכשירים תוך כמה שניות.</p>'+
+      '<a class="btn wide" style="margin-top:0" id="sy-wa" data-act="sy-wa" href="'+inviteHref(SY.secret)+'" target="_blank" rel="noopener">הזמנת עוד שותף בוואטסאפ</a>'+
+      '<p class="hint" id="sy-err" style="margin-top:8px" aria-live="polite"></p>'+
+      '<div class="sep"></div><label class="lblrow" for="sy-show"><span>קוד הצטרפות</span></label><input class="field code-in" id="sy-show" dir="ltr" readonly value="'+fmtSecret(SY.secret)+'">'+
+      '<div class="actions"><button class="btn ghost" type="button" data-act="sy-copy">העתקת הקוד</button></div>'+
+      '<p class="hint" style="margin-top:12px">כל מי שמחזיק בקישור או בקוד יכול לראות ולערוך את החשבון. שתפו אותם רק עם השותפים, ושמרו את הקוד גם לעצמכם: עם הקוד אפשר להחזיר את החשבון בכל מכשיר.</p>'+
+      '<p class="hint" style="margin-top:8px">אם ההזמנה נפתחת בתוך וואטסאפ, פתחו אותה בדפדפן הרגיל (Safari או Chrome), כדי שהחשבון יישמר שם.</p>'+
+      '<div class="sep"></div><button class="btn ghost" type="button" data-act="sy-off">ניתוק המכשיר הזה מהסנכרון</button><p class="hint" style="margin-top:8px">הנתונים נשארים במכשיר, אבל הוא יפסיק להתעדכן.</p>';
+  }
+  b.innerHTML=h+'<div class="msg" id="sy-msg" aria-live="polite"></div>';
+  renderSyncUI();
+}
+function renderInvite(){
+  var el=$("#join"),ph=UI.inv,h="";
+  if(ph==="ask"&&UI.invite)h='<p>הוזמנתם להצטרף לחשבון משותף. הנתונים שבמכשיר הזה יוחלפו בנתוני החשבון המשותף.</p><div class="actions" style="margin-top:0"><button class="btn" type="button" data-act="inv-join">הצטרפות</button><button class="btn ghost" type="button" data-act="inv-no">לא עכשיו</button></div>';
+  else if(ph==="joining"&&UI.invite)h='<p>מתחברים לחשבון המשותף…</p>';
+  else if(ph==="wait"&&UI.invite)h='<p>'+esc(UI.invMsg)+'</p><div class="actions" style="margin-top:0"><button class="btn" type="button" data-act="inv-retry">נסו שוב עכשיו</button><button class="btn ghost" type="button" data-act="inv-no">ביטול</button></div>';
+  else if(ph==="done")h='<p>הצטרפתם לחשבון המשותף. כל מה שנרשם כאן מופיע אצל כולם.</p>'+(isIOS()?'<p class="hint">באייפון, אם פתחתם את הקישור מתוך וואטסאפ, פתחו אותו גם בספארי כדי שהחשבון יישמר שם.</p>':'')+'<div class="actions" style="margin-top:0"><button class="btn ghost" type="button" data-act="inv-no">הבנתי</button></div>';
+  if(!h){el.hidden=true;el.innerHTML="";return}
+  el.hidden=false;el.innerHTML=h;
+}
+function checkInvite(){
+  var m=/^#j=([A-Za-z0-9-]+)/.exec(location.hash||"");
+  if(!m||!CAN_SYNC)return;
+  var c=cleanSecret(m[1]);
+  try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}
+  if(!c||c===SY.secret)return;
+  stopJoin();JOIN.tries=0;
+  if(!SY.secret&&!hasRealData())runInvite(c,true);
+  else{UI.invite=c;UI.auto=false;UI.inv="ask";renderInvite()}
+}
+function hasRealData(){return!S.sample&&S.items.length>0}
+
+/* ---------- look: four color sets, chosen per device ---------- */
+var THKEY="hs1theme";
+var THEMES=[["mintpink","מנטה ורוד","#9FE3C8","#FFC1D6"],["mint","מנטה","#B4EAD5","#0B7059"],["pink","ורוד","#FFD3E3","#B0316A"],["blue","כחול","#E1E8FA","#2447A8"]];
+function themeOk(v){for(var i=0;i<THEMES.length;i++)if(THEMES[i][0]===v)return true;return false}
+function curTheme(){var v=root.getAttribute("data-accent");return themeOk(v)?v:"mintpink"}
+/* colors the phone's browser bar like the page background (only the standalone file has a theme-color tag) */
+function paintChrome(){
+  var m=document.querySelector('meta[name="theme-color"]');if(!m)return;
+  var c="";try{c=getComputedStyle(root).getPropertyValue("--bg").trim()}catch(e){}
+  if(c)m.setAttribute("content",c);
+}
+function applyTheme(v,keep){
+  if(!themeOk(v))v="mintpink";
+  root.setAttribute("data-accent",v);
+  if(keep){try{localStorage.setItem(THKEY,v)}catch(e){}}
+  paintChrome();
+}
+function renderLook(){
+  var el=$("#c-look");if(!el)return;
+  if(!el.firstChild)el.innerHTML=THEMES.map(function(t){
+    return'<button class="segb sw" type="button" data-act="theme" data-v="'+t[0]+'" aria-pressed="false"><i style="background:linear-gradient(135deg,'+t[2]+' 50%,'+t[3]+' 50%)"></i>'+t[1]+'</button>';
+  }).join("");
+  var cur=curTheme();
+  $$('[data-act="theme"]',el).forEach(function(x){x.setAttribute("aria-pressed",String(x.dataset.v===cur))});
+}
+
+/* ---------- views ---------- */
+var ARROW='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>';
+function renderHeader(){
+  var names=S.people.map(function(p){return String(p.name||"").trim()}).filter(Boolean);
+  $("#who").textContent=names.length?joinHe(names):"הוצאות משותפות של מי שגרים ביחד";
+}
+function rangeBar(){
+  return[["this","החודש"],["prev","חודש שעבר"],["all","הכול"]].map(function(r){return'<button class="segb" type="button" data-act="range" data-v="'+r[0]+'" aria-pressed="'+(UI.range===r[0])+'">'+r[1]+'</button>'}).join("");
+}
+function rangeItems(){
+  var cm=today().slice(0,7),d=new Date();d.setDate(1);d.setMonth(d.getMonth()-1);var pm=ymd(d).slice(0,7);
+  return S.items.filter(function(it){
+    if(it.t!=="e")return false;var m=it.d.slice(0,7);
+    return UI.range==="all"||(UI.range==="this"&&m===cm)||(UI.range==="prev"&&m===pm);
+  });
+}
+function renderBal(){
+  var net=balances(),tr=transfers(net),st=personStats(),h="",tot=0,hasPay=false;
+  tr.forEach(function(x){tot+=x.amt});
+  S.items.forEach(function(it){if(it.t==="p")hasPay=true});
+  if(!STORE)h+='<div class="banner"><p>הדפדפן לא מאפשר שמירה במכשיר, ולכן הנתונים יימחקו כשתסגרו את הדף. פתחו את האפליקציה בדפדפן רגיל, לא בגלישה פרטית.</p></div>';
+  if(S.sample)h+='<div class="banner"><p>זה מצב הדגמה עם נתוני דוגמה, כדי שתראו איך הכול עובד. כשתהיו מוכנים, התחילו עם החשבון שלכם.</p><div class="actions" style="margin-top:0"><button class="btn ghost" type="button" data-act="fresh">התחלה מאפס</button>'+(CAN_SYNC?'<button class="btn ghost" type="button" data-act="to-join">יש לי קוד הצטרפות</button>':'')+'</div></div>';
+  var chip,big,sub,rows="",act="";
+  if(!S.items.length){chip='<span class="chip mute">אין הוצאות</span>';big='<div class="big small">עוד אין הוצאות</div>';sub="הוסיפו את ההוצאה הראשונה בלשונית הוספה."}
+  else if(!tr.length){chip='<span class="chip good">מאוזן</span>';big='<div class="big small">הכול מאוזן</div>';sub="אף אחד לא חייב כלום."}
+  else{
+    chip='<span class="chip warn">יש מה להסדיר</span>';big='<div class="big">'+M(tot)+'</div>';
+    sub=tr.length===1?"העברה אחת לסגירת החשבון":tr.length+" העברות לסגירת החשבון";
+    rows=tr.map(function(x){
+      return'<div class="tr" role="group" aria-label="מ-'+esc(pn(x.from))+' ל-'+esc(pn(x.to))+'" data-from="'+x.from+'" data-to="'+x.to+'" data-amt="'+x.amt+'"><span class="nm">'+esc(pn(x.from))+'</span>'+ARROW+'<span class="nm">'+esc(pn(x.to))+'</span>'+(tr.length>1?'<span class="amt">'+M(x.amt)+'</span>':'')+'</div>';
+    }).join("");
+  }
+  if(S.items.length){
+    act='<div class="hact"><a class="btn hbtn" id="wa" data-act="wa" href="https://wa.me/?text='+encodeURIComponent(waText())+'" target="_blank" rel="noopener">שליחת עדכון בוואטסאפ</a>'+
+      (tr.length?'<button class="btn hbtn ghost" type="button" data-act="settle">סגרנו חשבון</button>':'')+'</div>'+
+      '<div class="wa-out" id="wa-out" hidden><textarea class="field ta txt" id="wa-ta" readonly rows="7" aria-label="נוסח ההודעה"></textarea><button class="btn hbtn" type="button" data-act="wa-copy">העתקת ההודעה</button><p class="hsub" style="margin:0">אחרי ההעתקה, פתחו את הוואטסאפ והדביקו.</p></div>';
+  }
+  h+='<div class="hero"><div class="hero-top"><span class="lbl">מצב החשבון</span>'+chip+'</div>'+big+'<p class="hsub">'+sub+'</p>'+(rows?'<div class="trs">'+rows+'</div>':'')+act+'</div>';
+
+  h+='<div class="panel"><div class="panel-h"><h2>השותפים</h2><span class="hint">בפלוס מגיע כסף, במינוס צריך להעביר</span></div>'+
+    S.people.map(function(p){
+      var v=net[p.id],s=st[p.id],c=v>0?'<span class="chip good">בפלוס '+M(v)+'</span>':v<0?'<span class="chip warn">במינוס '+M(-v)+'</span>':'<span class="chip mute">בלי חוב</span>';
+      return'<div class="prow" data-pid="'+p.id+'" data-net="'+v+'"><div class="pname">'+esc(pn(p.id))+'</div>'+c+'<div class="psub">שולם '+M(s.paid)+' · חלק בהוצאות '+M(s.share)+'</div></div>';
+    }).join("")+(hasPay?'<p class="hint pad">היתרה כוללת גם החזרי כסף שנרשמו.</p>':'')+'</div>';
+
+  var ri=rangeItems(),byc=dict(),total=0,list=[];
+  ri.forEach(function(it){byc[it.c]=(byc[it.c]||0)+it.amt;total+=it.amt});
+  Object.keys(byc).forEach(function(k){list.push({k:k,v:byc[k]})});
+  list.sort(function(a,b){return b.v-a.v});
+  h+='<div class="panel"><div class="panel-h"><h2>לאן הולך הכסף</h2><span class="hint">'+(ri.length?'סך הכול '+M(total):'')+'</span></div><div class="rng"><div class="seg">'+rangeBar()+'</div></div>';
+  if(list.length){
+    var mx=list[0].v;
+    h+='<div class="bk">'+list.map(function(x){
+      return'<div><div class="bk-top"><span>'+esc(CATN[x.k])+'<span class="pct">'+Math.round(x.v/total*100)+'%</span></span><span>'+M(x.v)+'</span></div><div class="bk-track"><div class="bk-fill" style="width:'+(x.v/mx*100).toFixed(1)+'%"></div></div></div>';
+    }).join("")+'</div>';
+  }else h+='<p class="empty">אין הוצאות בתקופה הזו.</p>';
+  h+='</div>';
+  $("#bal-body").innerHTML=h;
+}
+
+function chipRow(items,on,act,multi){
+  return items.map(function(x){return'<button class="segb'+(multi?" multi":"")+'" type="button" data-act="'+act+'" data-v="'+esc(x[0])+'" aria-pressed="'+(on(x[0])?"true":"false")+'">'+esc(x[1])+'</button>'}).join("");
+}
+function shHint(){
+  if(UI.mode!=="e")return;
+  var n=S.people.filter(function(p){return UI.sh[p.id]}).length,a=toAg($("#a-amt").value),el=$("#sh-hint");
+  if(!n)el.textContent="סמנו לפחות אחד";
+  else if(a)el.innerHTML="לכל אחד בערך "+M(Math.round(a/n));
+  else el.textContent="מתחלק שווה בין המסומנים";
+}
+function renderAdd(){
+  fixForm();
+  var e=UI.mode==="e";
+  $$('[data-act="mode"]').forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.v===UI.mode))});
+  $("#g-cat").hidden=!e;$("#g-sh").hidden=!e;$("#g-to").hidden=e;
+  $("#l-by").textContent=e?"מי שילם":"מי מעביר את הכסף";
+  var P=S.people.map(function(p){return[p.id,pn(p.id)]});
+  $("#c-cat").innerHTML=chipRow(CATS,function(k){return UI.cat===k},"cat");
+  $("#c-by").innerHTML=chipRow(P,function(k){return UI.by===k},"by");
+  $("#c-sh").innerHTML=chipRow(P,function(k){return!!UI.sh[k]},"sh",true);
+  $("#c-to").innerHTML=chipRow(P.filter(function(x){return x[0]!==UI.by}),function(k){return UI.to===k},"to");
+  $("#a-btn").textContent=e?"הוספת הוצאה":"רישום החזר כסף";
+  if(!$("#a-date").value)$("#a-date").value=today();
+  shHint();
+}
+function amsg(m){$("#a-msg").textContent=m}
+function addItem(){
+  var amt=toAg($("#a-amt").value);
+  if(!amt){amsg("הזינו סכום גדול מאפס.");$("#a-amt").focus();return}
+  var d=$("#a-date").value;if(!validDate(d))d=today();
+  var n=$("#a-note").value.trim().slice(0,60),it;
+  if(UI.mode==="e"){
+    var ids=S.people.filter(function(p){return UI.sh[p.id]}).map(function(p){return p.id});
+    if(!ids.length){amsg("סמנו מי משתתף בהוצאה.");return}
+    if(ids.length===1&&ids[0]===UI.by){amsg("הוצאה שרק מי ששילם משתתף בה לא משפיעה על החשבון. סמנו גם שותף אחר.");return}
+    it={id:uid(),t:"e",c:UI.cat,amt:amt,by:UI.by,sh:split(amt,ids,S.people.map(function(p){return p.id})),d:d,n:n,k:Date.now()};
+  }else{
+    if(!UI.to||UI.to===UI.by){amsg("בחרו למי מעבירים את הכסף.");return}
+    it={id:uid(),t:"p",amt:amt,by:UI.by,to:UI.to,d:d,n:n,k:Date.now()};
+  }
+  S.items.push(it);save();qop("items/"+it.id,itemRec(it));
+  $("#a-amt").value="";$("#a-note").value="";shHint();
+  amsg("נוסף: "+itemTitle(it)+" "+money(it.amt)+".");
+  if(it.t==="p"){UI.mode="e";renderAdd()}
+}
+
+function renderHist(){
+  var arr=sorted(),h="",cur="";
+  $("#h-count").textContent=arr.length?arr.length+" רשומות":"";
+  if(!arr.length){$("#h-list").innerHTML='<p class="empty">עוד אין הוצאות. הוסיפו את הראשונה בלשונית הוספה.</p>';return}
+  var tots=dict();arr.forEach(function(it){if(it.t==="e"){var k=it.d.slice(0,7);tots[k]=(tots[k]||0)+it.amt}});
+  arr.forEach(function(it){
+    var k=it.d.slice(0,7);
+    if(k!==cur){cur=k;h+='<div class="mh"><span>'+esc(mlabel(k))+'</span><span>'+(tots[k]?'הוצאות '+M(tots[k]):'')+'</span></div>'}
+    var meta=it.t==="e"?"שולם על ידי "+pn(it.by)+" · "+shDesc(it)+" · "+dshow(it.d):"החזר כסף · "+dshow(it.d)+(it.n?" · "+it.n:"");
+    h+='<div class="hrow" data-id="'+it.id+'"><div class="hmain"><div class="htitle">'+esc(itemTitle(it))+'</div><div class="hmeta">'+esc(meta)+'</div></div><div class="hside"><span class="hamt">'+M(it.amt)+'</span><button class="link" type="button" data-act="del" data-id="'+it.id+'">מחיקה</button></div></div>';
+  });
+  $("#h-list").innerHTML=h;
+}
+function pmsg(m){$("#pmsg").textContent=m}
+function say(m){$("#msg").textContent=m}
+function renderSet(){
+  var lock=!!SY.secret;
+  $("#plist").innerHTML=S.people.map(function(p,i){
+    return'<div class="prow2"><input class="name-in" id="pn-'+p.id+'" data-f="pname" data-id="'+p.id+'" aria-label="שם שותף '+(i+1)+'" placeholder="שותף/ה '+(i+1)+'" maxlength="20" value="'+esc(p.name)+'"><button class="link" type="button" data-act="del-p" data-id="'+p.id+'"'+(lock?' disabled':'')+'>הסרה</button></div>';
+  }).join("");
+  $("#add-p").disabled=S.people.length>=MAXP;
+  $$('[data-act="restore"],[data-act="fresh"],[data-act="sample"]').forEach(function(b){b.disabled=lock});
+  $$(".lock-hint").forEach(function(x){x.hidden=!lock});
+  renderSync();renderLook();
+}
+
+function show(t){
+  if(TABS.indexOf(t)<0)t="bal";
+  UI.tab=t;
+  TABS.forEach(function(x){$("#t-"+x).hidden=(x!==t)});
+  $$(".tab").forEach(function(b){if(b.dataset.v===t)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
+  if(t==="bal")renderBal();
+  if(t==="add")renderAdd();
+  if(t==="hist")renderHist();
+  if(t==="set")renderSet();
+  try{localStorage.setItem(TABKEY,t)}catch(e){}
+  window.scrollTo(0,0);
+}
+function arm(btn,label,fn){
+  if(btn.hasAttribute("data-armed")){clearTimeout(btn._t);btn.removeAttribute("data-armed");btn.textContent=btn._o;fn();return}
+  btn._o=btn.textContent;btn.setAttribute("data-armed","1");btn.textContent=label;
+  btn._t=setTimeout(function(){btn.removeAttribute("data-armed");btn.textContent=btn._o},4000);
+}
+function replaceAll(n){S=n;save();resetForm();renderHeader();show(UI.tab)}
+
+function copyFrom(ta,okMsg,done){
+  function fb(){ta.focus();ta.select();var r=false;try{r=document.execCommand("copy")}catch(e){}done(r?okMsg:"סמנו את הטקסט בתיבה והעתיקו אותו ידנית.")}
+  try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(ta.value).then(function(){done(okMsg)},fb);return}}catch(e){}
+  fb();
+}
+function doCopy(){var ta=$("#bk");ta.value=JSON.stringify(S);copyFrom(ta,"הגיבוי הועתק. הדביקו אותו בהודעה לעצמכם.",say)}
+function doRestore(){
+  if(SY.secret){say("בזמן סנכרון אי אפשר לשחזר גיבוי. נתקו את הסנכרון קודם.");return}
+  var n=null;try{n=norm(JSON.parse($("#bk").value))}catch(e){}
+  if(!n){say("הטקסט לא נראה כמו גיבוי של האפליקציה. בדקו שהעתקתם אותו במלואו.");return}
+  replaceAll(n);say("הנתונים שוחזרו.");
+}
+
+document.addEventListener("click",function(e){
+  var b=e.target.closest?e.target.closest("[data-act]"):null;if(!b||b.disabled)return;
+  var a=b.dataset.act,id=b.dataset.id,v=b.dataset.v;
+  if(a==="tab")show(v);
+  else if(a==="range"){UI.range=v;renderBal()}
+  else if(a==="mode"){UI.mode=v;amsg("");renderAdd()}
+  else if(a==="cat"){UI.cat=v;renderAdd()}
+  else if(a==="by"){UI.by=v;renderAdd()}
+  else if(a==="to"){UI.to=v;renderAdd()}
+  else if(a==="sh"){UI.sh[v]=!UI.sh[v];renderAdd()}
+  else if(a==="add")addItem();
+  else if(a==="del")arm(b,"בטוחים?",function(){S.items=S.items.filter(function(x){return x.id!==id});save();qop("items/"+id,null);renderHist()});
+  else if(a==="settle")arm(b,"לחצו שוב לאישור",function(){
+    var d=today();transfers(balances()).forEach(function(x){
+      var it={id:uid(),t:"p",amt:x.amt,by:x.from,to:x.to,d:d,n:"סגירת חשבון",k:Date.now()};
+      S.items.push(it);qop("items/"+it.id,itemRec(it));
+    });
+    save();renderBal();
+  });
+  else if(a==="wa"){
+    setTimeout(function(){var o=$("#wa-out");if(!document.hidden&&o){$("#wa-ta").value=waText();o.hidden=false}},1500);
+  }
+  else if(a==="wa-copy"){var t=$("#wa-ta");copyFrom(t,"ההודעה הועתקה.",function(m){b.textContent=m==="ההודעה הועתקה."?"הועתק":"העתקת ההודעה"})}
+  else if(a==="add-p"){
+    if(S.people.length>=MAXP)return;
+    var mo=-1;S.people.forEach(function(p){if(p.o>mo)mo=p.o});
+    var p={id:uid(),name:"",o:mo+1};S.people.push(p);UI.sh[p.id]=true;save();qop("people/"+p.id,personRec(p));
+    renderSet();renderHeader();pmsg("");var f=$("#pn-"+p.id);if(f)f.focus();
+  }
+  else if(a==="del-p"){
+    if(SY.secret){pmsg("בזמן סנכרון אי אפשר להסיר שותפים.");return}
+    if(S.people.length<=2){pmsg("צריך לפחות שני שותפים.");return}
+    if(personUsed(id)){pmsg("אי אפשר להסיר שותף שמופיע בהיסטוריה. אפשר לשנות את השם שלו.");return}
+    arm(b,"בטוחים?",function(){S.people=S.people.filter(function(x){return x.id!==id});save();renderSet();renderHeader();pmsg("")});
+  }
+  else if(a==="copy")doCopy();
+  else if(a==="restore")arm(b,"זה יחליף את הנתונים. לחצו שוב",doRestore);
+  else if(a==="fresh")arm(b,"בטוחים? לחצו שוב",function(){UI.tab="set";replaceAll(blank());say("");pmsg("מי גר בדירה? הזינו את השמות, ואז עברו ללשונית הוספה.")});
+  else if(a==="sample")arm(b,"בטוחים? לחצו שוב",function(){replaceAll(sample());say("")});
+  else if(a==="sy-now"){if(SY.secret){SY.status="conn";renderSyncUI();kick()}}
+  else if(a==="sy-invite"){if(!SY.secret&&SY.pending)startSync(SY.pending)}
+  else if(a==="sy-join"){
+    var code=$("#sy-code").value,el=$("#sy-msg"),cc=cleanSecret(code);
+    if(!String(code||"").trim()){msg(el,"הדביקו את הקוד שקיבלתם.");return}
+    if(!cc){msg(el,"הקוד לא נראה תקין. הוא מורכב מ-24 תווים.");return}
+    var go=function(){
+      msg($("#sy-msg"),"מתחבר…");stopJoin();
+      joinRaw(cc,null).then(function(r){
+        if(r.ok){UI.invite="";UI.inv="";renderInvite();renderSet();msg($("#sy-msg"),"הצטרפתם לחשבון המשותף.")}
+        else msg($("#sy-msg"),joinText(r));
+      });
+    };
+    if(hasRealData())arm(b,"זה יחליף את הנתונים. לחצו שוב",go);else go();
+  }
+  else if(a==="sy-copy"){copyFrom($("#sy-show"),"הקוד הועתק.",function(m){msg($("#sy-msg"),m)})}
+  else if(a==="sy-off")arm(b,"בטוחים? לחצו שוב",leaveSync);
+  else if(a==="to-join"){show("set");var jf=$("#sy-code");if(jf){jf.focus();try{jf.scrollIntoView({block:"center"})}catch(e){}}}
+  else if(a==="theme"){applyTheme(v,true);renderLook()}
+  else if(a==="inv-no"){stopJoin();UI.invite="";UI.inv="";renderInvite()}
+  else if(a==="inv-retry")retryJoin();
+  else if(a==="inv-join"){
+    var go2=function(){stopJoin();JOIN.tries=0;runInvite(UI.invite,false)};
+    if(hasRealData()||SY.secret)arm(b,"בטוחים? לחצו שוב",go2);else go2();
+  }
+});
+
+function onEdit(e){
+  var t=e.target,d=t.dataset;if(!d)return;
+  if(d.f==="pname"){
+    var i=pidx(d.id);if(i<0)return;
+    S.people[i].name=t.value.slice(0,20);save();renderHeader();qop("people/"+d.id,personRec(S.people[i]),true);return;
+  }
+  if(t.id==="a-amt")shHint();
+}
+document.addEventListener("input",onEdit);
+document.addEventListener("keydown",function(e){
+  if(e.key==="Enter"&&(e.target.id==="a-amt"||e.target.id==="a-note")){e.preventDefault();addItem()}
+});
+document.addEventListener("visibilitychange",function(){
+  if(document.hidden){stopTimer();return}
+  startTimer();kick();
+  if(UI.inv==="wait")retryJoin();
+});
+window.addEventListener("online",function(){kick();if(UI.inv==="wait")retryJoin()});
+window.addEventListener("hashchange",checkInvite);
+
+var start="bal";try{var st=localStorage.getItem(TABKEY);if(st&&TABS.indexOf(st)>=0)start=st}catch(e){}
+try{var th=localStorage.getItem(THKEY);if(th&&themeOk(th))root.setAttribute("data-accent",th)}catch(e){}
+paintChrome();
+try{new MutationObserver(paintChrome).observe(root,{attributes:true,attributeFilter:["data-theme","data-accent"]})}catch(e){}
+try{var mq=matchMedia("(prefers-color-scheme:dark)");if(mq.addEventListener)mq.addEventListener("change",paintChrome)}catch(e){}
+if(CAN_SYNC)$("#tip-sync").textContent="כדי שכולם יראו את אותו חשבון, לחצו בהגדרות על הזמנת שותפים בוואטסאפ. מי שפותח את הקישור נכנס ישר, בלי קוד. אם הוספתם את האפליקציה למסך הבית באייפון, היא נפתחת בלי החשבון, ואז מדביקים בה את הקוד בהגדרות.";
+loadSY();if(!CAN_SYNC)SY.secret="";
+renderHeader();show(start);checkInvite();
+if(SY.secret){
+  var sec0=SY.secret;SY.status="conn";renderSyncUI();
+  derive(sec0).then(function(d){if(SY.secret!==sec0)return;SY.room=d.room;SY.key=d.key;startTimer();kick()},function(){if(SY.secret!==sec0)return;SY.secret="";SY.status="off";renderSyncUI()});
+}
+})();
+</script>
+
+<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){try{navigator.serviceWorker.register("sw.js").catch(function(){})}catch(e){}})}</script>
+</body>
+</html>
